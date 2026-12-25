@@ -172,7 +172,8 @@ def main() -> int:
             make_overview.build_web(state, args.data, args.threads)
             coll = build_catalog.COLLECTIONS[state["resolution"]]["id"]
             make_thumbnail.render(args.data / eid / "overview.tif",
-                                  build_catalog.CATALOG / coll / "thumbnail.png")
+                                  build_catalog.CATALOG / coll / "thumbnail.png",
+                                  state["resolution"])
         (STATE / f"{eid}.json").write_text(json.dumps(state, indent=1, ensure_ascii=False)
                                            + "\n")
     build_catalog.build(args.data)

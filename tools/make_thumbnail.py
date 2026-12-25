@@ -24,7 +24,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 W, H = 1024, 683
 R = 6378137.0
-FRAME = (-102.0, 48.0, 116.0)    # centre lon, centre lat, width in degrees
+# centre lon, centre lat, width in degrees. The 30 m thumbnail shows the
+# continent; the 250 m one the prairies, boreal forest and Great Lakes, so the
+# two cards differ.
+FRAMES = {30: (-102.0, 48.0, 116.0), 250: (-96.0, 49.0, 42.0)}
 BASEMAP = """<GDAL_WMS><Service name="TMS"><ServerUrl>https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/${z}/${y}/${x}</ServerUrl></Service>
 <DataWindow><UpperLeftX>-20037508.34</UpperLeftX><UpperLeftY>20037508.34</UpperLeftY><LowerRightX>20037508.34</LowerRightX><LowerRightY>-20037508.34</LowerRightY><TileLevel>15</TileLevel><TileCountX>1</TileCountX><TileCountY>1</TileCountY><YOrigin>top</YOrigin></DataWindow>
 <Projection>EPSG:3857</Projection><BlockSizeX>256</BlockSizeX><BlockSizeY>256</BlockSizeY><BandsCount>3</BandsCount></GDAL_WMS>"""
@@ -51,8 +54,8 @@ def warp(path: str, b: list[float], alg: str, tmp: Path) -> np.ndarray:
         return ds.read()
 
 
-def render(overview: Path, out: Path) -> float:
-    b = bounds(*FRAME)
+def render(overview: Path, out: Path, resolution: int = 30) -> float:
+    b = bounds(*FRAMES[resolution])
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         wms = tmp / "basemap.xml"
@@ -72,4 +75,5 @@ def render(overview: Path, out: Path) -> float:
 
 
 if __name__ == "__main__":
-    render(Path(sys.argv[1]), Path(sys.argv[2]).resolve())
+    render(Path(sys.argv[1]), Path(sys.argv[2]).resolve(),
+           int(sys.argv[3]) if len(sys.argv) > 3 else 30)

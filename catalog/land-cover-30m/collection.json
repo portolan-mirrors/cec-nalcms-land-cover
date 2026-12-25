@@ -554,8 +554,8 @@
    ],
    "title": "Item index (stac-geoparquet)",
    "description": "Every item of this collection, one row per edition.",
-   "file:size": 89788,
-   "file:checksum": "122082e4a4fff62af9948c01d0a299bcfdd9d9b2c176fd27f894d6710d3302e99855"
+   "file:size": 90142,
+   "file:checksum": "122021ea7373ac1f659dcd85945bb253c973c6bb7edeaf4f1dbc9c7e1b2f8b9dca35"
   },
   "overview": {
    "href": "./nalcms-2020-30m/overview.tif",

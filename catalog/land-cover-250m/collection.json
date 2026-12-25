@@ -539,8 +539,8 @@
    ],
    "title": "Item index (stac-geoparquet)",
    "description": "Every item of this collection, one row per edition.",
-   "file:size": 81490,
-   "file:checksum": "1220807cc6186196c3ab03bef6028eac5f956e5faa7c5ee072a4f36321937d8495ba"
+   "file:size": 81834,
+   "file:checksum": "1220ef29bd5dfe7e318a5b0dab5ed2bcf3beaadc0fbd600e4a156f94cb0d2708be56"
   },
   "overview": {
    "href": "./nalcms-2010-250m/overview.tif",
@@ -614,9 +614,9 @@
     "thumbnail"
    ],
    "title": "Thumbnail",
-   "description": "North America in 2010 from the overview, over Esri World Light Gray, rendered by tools/make_thumbnail.py.",
-   "file:size": 334481,
-   "file:checksum": "1220313762c08ad4fda204e1e48a8b308205bf42c5e2b4c4a66791e535722cf4256c"
+   "description": "The prairies, boreal forest and Great Lakes in 2010 from the overview, over Esri World Light Gray, rendered by tools/make_thumbnail.py.",
+   "file:size": 331206,
+   "file:checksum": "1220079ed0e3f8f2153a6775eba7c440c4bce84978da684d237c9e9095652e35028b"
   }
  }
 }

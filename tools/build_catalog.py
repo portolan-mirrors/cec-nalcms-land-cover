@@ -376,6 +376,7 @@ def item_for(e: Edition, newest: bool) -> dict:
         "nalcms:version": e.version,
         "nalcms:resolution": e.res,
         "nalcms:source_updated": s["source"]["last_modified"],
+        "updated": e.updated,
         "sci:citation": e.citation,
     }
     return {
@@ -516,8 +517,9 @@ def collection_for(res: int, eds: list[Edition]) -> dict:
         assets["thumbnail"] = {
             "href": "./thumbnail.png", "type": "image/png", "roles": ["thumbnail"],
             "title": "Thumbnail",
-            "description": (f"North America in {latest.year} from the overview, over Esri World "
-                            "Light Gray, rendered by tools/make_thumbnail.py."),
+            "description": (f"{'North America' if res == 30 else 'The prairies, boreal forest and Great Lakes'} "
+                            f"in {latest.year} from the overview, over Esri World Light Gray, "
+                            "rendered by tools/make_thumbnail.py."),
             **file_fields(thumb)}
     style = cdir / "styles" / "land-cover.json"
     if style.exists():
@@ -662,7 +664,8 @@ def collection_readme(res: int, eds: list[Edition], story: dict | None) -> str:
         "merges the national maps into one continental map. In the CEC's words: "
         f"\"{latest.state['metadata']['summary']}\"",
         "",
-        f"This collection holds the {len(eds)} {res} m editions, {first.year} to {latest.year}, "
+        f"This collection holds the {NUMBER_WORDS.get(len(eds), len(eds))} {res} m editions, "
+        f"{first.year} to {latest.year}, "
         "each a single North American cloud-optimized GeoTIFF converted from the CEC's atlas "
         f"download. The {other['short']} editions are the sibling collection "
         f"[{other['title']}]({browser(f'{other['id']}/collection.json')}). The agent guide is "
@@ -720,9 +723,9 @@ WHERE "proj:transform"[1] <> {res} OR "proj:transform"[5] <> -{res}
         legend_table(eds),
         "",
         "Value 0 is outside the mapped area (ocean, Greenland and the rest of the world) and is "
-        "the nodata value of every COG. The CEC's GeoTIFFs declare "
-        + ", ".join(sorted({fmt_nodata(e) for e in eds})) + " as nodata, a value no pixel "
-        "holds; the COGs declare 0 instead. Pixel values are unchanged.",
+        "the nodata value of every COG. The CEC's GeoTIFFs declare another nodata value, which "
+        "no pixel holds (" + "; ".join(f"{e.year}: {fmt_nodata(e)}" for e in eds) + "); the "
+        "COGs declare 0 instead. Pixel values are unchanged.",
         "",
         "## Accuracy and limitations",
         "",
@@ -734,14 +737,18 @@ WHERE "proj:transform"[1] <> {res} OR "proj:transform"[5] <> -{res}
         "- An edition's year is nominal. "
         + " ".join(year_note(e) for e in eds),
         "- Editions are revised: CEC replaced earlier versions with the ones here (see the "
-        "version column). The CEC's own change maps (2010-2015, 2015-2020) are separate "
-        "products, not mirrored here.",
+        "version column)." + (" The CEC's own 30 m change maps (2010-2015, 2015-2020) are "
+                              "separate products, not mirrored here." if res == 30 else ""),
         "- Hawaii is not in the North American files" + (
             " (the CEC's 250 m zips carry a separate Hawaii GeoTIFF, not mirrored)." if res == 250
             else ".") + " Greenland, Caribbean islands and Central America south of Mexico are "
         "outside the map.",
-        "- The CEC's metadata gives the intended use: \"Intended for continental-scale "
-        "reference.\"",
+        "- The CEC's metadata gives the scale: \"Intended for continental-scale reference.\" "
+        "It lists these applications: \"Land cover review and continental- to national-scale "
+        "mapping\"; \"Environmental monitoring and change detection over time\"; \"Spatial "
+        "analysis and integration with other thematic layers in the North American "
+        "Environmental Atlas\"; \"Supporting cross-border environmental cooperation and "
+        "policy-making among North American nations\".",
         "",
         "## Provenance",
         "",
@@ -772,6 +779,10 @@ WHERE "proj:transform"[1] <> {res} OR "proj:transform"[5] <> -{res}
         f"> {latest.citation}",
     ]
     return "\n".join(out)
+
+
+NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven",
+                8: "eight", 9: "nine"}
 
 
 def fmt_nodata(e: Edition) -> str:
@@ -828,36 +839,62 @@ def change_caveat(res: int) -> str:
         return ("Differences between editions mix real change with changes of method and input "
                 "imagery: each country mapped each edition with its own inputs, and the CEC "
                 "revised them between versions (README, Accuracy and limitations).")
-    return ("The CEC made the 2010 map by updating the 2005 one where it detected change: "
-            "\"This 2010 data set was produced by updating the 2005 data to show land cover "
-            "changes as determined from more recent data.\" It calls the result \"a "
-            "conservative estimate of change\", so a difference between the editions is "
-            "the CEC's mapped change.")
+    return ("The CEC made the 2010 map by updating the 2005 one where each country detected "
+            "change: \"This 2010 data set was produced by updating the 2005 data to show land "
+            "cover changes as determined from more recent data.\" A difference between the "
+            "editions is that mapped change, with each country's own method and error: for "
+            "Mexico's change mask the CEC reports \"the overall accuracy was 80 percent, with a "
+            "commission error rate of 20 percent and a omission error rate of 50 percent\".")
 
 
-def size_range(eds: list[Edition]) -> str:
-    sizes = sorted(e.state["cog"]["size"] / 1e9 for e in eds)
-    lo, hi = f"{sizes[0]:.2f}", f"{sizes[-1]:.2f}"
-    return f"{lo} GB" if lo == hi else f"{lo} to {hi} GB"
+TRANSITIONS = '''import json
+import urllib.request
 
+import duckdb
+import numpy as np
+import rasterio
+from rasterio.warp import transform
+from rasterio.windows import from_bounds
 
-def pixels_text(e: Edition) -> str:
-    rows, cols = e.state["cog"]["shape"]
-    n = rows * cols
-    return f"{n / 1e9:.1f} billion" if n >= 1e9 else f"{n / 1e6:.0f} million"
+base = "{base}"
+names = {{c["value"]: c["title"] for c in json.load(urllib.request.urlopen(
+    f"{{base}}/collection.json"))["item_assets"]["data"]["classification:classes"]}}
+(first, a), *_, (last, b) = duckdb.execute(f"""
+    SELECT "nalcms:year", assets.data.href FROM read_parquet('{{base}}/items.parquet')
+    ORDER BY 1
+""").fetchall()
+
+# A 40 km square on the edge of Calgary, Canada (114.0 W, 51.1 N).
+with rasterio.open(a) as src:
+    (x,), (y,) = transform("EPSG:4326", src.crs, [-114.0], [51.1])
+    win = from_bounds(x - 20_000, y - 20_000, x + 20_000, y + 20_000,
+                      src.transform).round_offsets().round_lengths()
+    before = src.read(1, window=win).astype(np.int32)
+with rasterio.open(b) as src:
+    after = src.read(1, window=win).astype(np.int32)
+
+pairs, counts = np.unique(before * 100 + after, return_counts=True)
+changed = [(n, p) for p, n in zip(pairs, counts) if p // 100 != p % 100 and p // 100 and p % 100]
+for n, p in sorted(changed, reverse=True)[:5]:
+    print(f"{{names[p // 100]}} -> {{names[p % 100]}}: {{n * {area} / 1e6:,.1f}} km2 "
+          f"({{first}} to {{last}})")
+'''
 
 
 def collection_agents(res: int, eds: list[Edition]) -> str:
     meta = COLLECTIONS[res]
     items = f"{PUBLIC}/{meta['id']}/items.parquet"
-    return "\n".join([
+    other = COLLECTIONS[30 if res == 250 else 250]
+    crs = ("on the WGS 84 ellipsoid" if res == 30 else "on a sphere of radius 6,370,997 m "
+           "(not the 30 m maps' ellipsoid, so the two grids do not align)")
+    out = [
         f"# {meta['title']}: agent guide",
         "",
-        f"One item per edition ({', '.join(str(e.year) for e in eds)}). Each item's `data` asset "
-        f"is one North American COG of NALCMS class codes at {res} m. The human README, with the "
-        "class table and the CEC's caveats, is [README.md](README.md).",
-        "",
-        "## Find an edition's file",
+        f"Editions {', '.join(str(e.year) for e in eds)}, one item each, whose `data` asset is "
+        f"one North American COG of class codes at {res} m. Rules that hold for both "
+        "collections are in the [catalog guide](../AGENTS.md); the class table and the CEC's "
+        "caveats are in the [README](README.md), whose quickstart measures one class in a window "
+        "across editions.",
         "",
         "```sql",
         "SELECT id, \"nalcms:year\" AS year, \"nalcms:version\" AS version,",
@@ -866,42 +903,28 @@ def collection_agents(res: int, eds: list[Edition]) -> str:
         "ORDER BY year;",
         "```",
         "",
-        "The hrefs are absolute HTTPS URLs on data.source.coop, which serves byte ranges and "
-        "CORS. No credentials are needed.",
+        "## This collection's grid",
         "",
-        "## Reading the rasters",
+        f"- Lambert azimuthal equal-area, centre 45 N 100 W, {crs}. No EPSG code: use the "
+        f"item's `proj:wkt2`. Each pixel is {res * res:,} m2.",
+        f"- {grid_text(eds).capitalize()}, shared by every edition here.",
+        ("- Window every read: an edition is too large to load whole. The internal overviews "
+         "are mode-resampled class codes, so a decimated read (`out_shape=`) keeps codes valid."
+         if res == 30 else
+         "- An edition is small enough to read whole (`file:size`)."),
+        f"- Sibling: [{other['title']}](../{other['id']}/AGENTS.md), "
+        f"`{PUBLIC}/{other['id']}/items.parquet`. Do not compare its pixels with these in one "
+        "change analysis.",
         "",
-        "- CRS: Lambert azimuthal equal-area, centre 45 N 100 W, "
-        + ("on the WGS 84 ellipsoid" if res == 30 else "on a sphere of radius 6,370,997 m")
-        + ". It has no EPSG code: the WKT is the item's `proj:wkt2`, and GDAL reads it from the "
-        f"file. Equal-area, so every pixel is {res * res:,} m2. Reproject your geometry to the "
-        "raster's CRS rather than the raster to lon/lat: warping a class map resamples it.",
-        "- Values are uint8 class codes 1-19; 0 is outside the map and is nodata. The code list "
-        "is `item_assets.data.classification:classes` in collection.json.",
-        "- Every edition shares one grid, so the same window reads the same pixels in each "
-        "edition.",
-        "- The `overview` and `web` assets are for maps (Web Mercator, resampled). Count pixels "
-        "only in `data`.",
-        f"- A {res} m edition is {pixels_text(eds[-1])} pixels and {size_range(eds)}: "
-        + ("window to your area. The internal overviews are mode-resampled class codes, so a "
-           "decimated read (`out_shape=`) keeps codes valid." if res == 30 else
-           "reading it whole is fine."),
-        "",
-        "## Recipe: urban land in a window, every edition",
+        "## Recipe: the largest class transitions between the first and last edition",
         "",
         "```python",
-        quickstart(res).rstrip(),
+        TRANSITIONS.format(base=f"{PUBLIC}/{meta['id']}", area=res * res).rstrip(),
         "```",
         "",
-        "Change the class code for another class (15 Cropland, 14 Wetland, 1 to 6 forests). "
-        + change_caveat(res),
-        "",
-        "## Provenance and freshness",
-        "",
-        "Converted from the CEC's atlas zips; each item records the zip's size and "
-        "`Last-Modified` (`nalcms:source_updated`) and links the zip (`via`). A weekly job "
-        f"checks the atlas for new editions and versions; see the [repository]({REPO}).",
-    ])
+        change_caveat(res),
+    ]
+    return "\n".join(out)
 
 
 def root_catalog(colls: dict[int, list[Edition]]) -> dict:
@@ -974,18 +997,28 @@ def root_agents(colls: dict[int, list[Edition]]) -> str:
     return "\n".join([
         f"# {TITLE}: agent guide",
         "",
-        "Two collections of the same 19-class legend: `land-cover-30m` (Landsat) and "
-        "`land-cover-250m` (MODIS). Start with a collection's index, "
-        f"`{PUBLIC}/land-cover-30m/items.parquet` (stac-geoparquet, one row per edition), and "
-        "its guide, [land-cover-30m/AGENTS.md](land-cover-30m/AGENTS.md).",
+        "Two collections of the same 19-class legend: "
+        "[land-cover-30m](land-cover-30m/AGENTS.md) (Landsat) and "
+        "[land-cover-250m](land-cover-250m/AGENTS.md) (MODIS). Each has an item index, "
+        f"`{PUBLIC}/<collection>/items.parquet` (stac-geoparquet, one row per edition).",
         "",
         "- Raster, not vector: join by location. Reproject your geometry to the raster's "
-        "Lambert azimuthal equal-area CRS (`proj:wkt2`) and read the window it covers.",
-        "- Class codes mean the same in every edition and both resolutions; the dictionary is "
-        "`item_assets.data.classification:classes`.",
+        "Lambert azimuthal equal-area CRS (`proj:wkt2`) rather than the raster to lon/lat: "
+        "warping a class map resamples it.",
+        "- Values are uint8 class codes 1-19, the same in every edition and both resolutions; "
+        "0 is outside the map and is nodata. The dictionary is "
+        "`item_assets.data.classification:classes` in each collection.json.",
+        "- Within a collection every edition shares one grid, so one window reads the same "
+        "pixels in each edition.",
+        "- `overview` and `web` assets are Web Mercator pictures and resampled codes for maps. "
+        "Count pixels only in `data`.",
         "- Do not mix resolutions in one change analysis: the 30 m and 250 m maps come from "
         "different sensors and methods.",
-        "- License CC BY 4.0: cite the CEC (`sci:citation`).",
+        "- Hrefs are absolute HTTPS URLs on data.source.coop, which serves byte ranges and "
+        "CORS; no credentials are needed.",
+        "- Cite each edition with its `sci:citation`.",
+        "- Freshness: each item links its CEC zip (`via`) and records its `Last-Modified` "
+        f"(`nalcms:source_updated`); a weekly job checks for new editions ([repository]({REPO})).",
     ])
 
 

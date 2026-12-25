@@ -4,7 +4,7 @@
 
 The Commission for Environmental Cooperation (CEC) and its partners in the [North American Land Change Monitoring System](https://www.cec.org/north-american-land-change-monitoring-system/) (NALCMS) map land cover across Canada, the United States and Mexico in one legend of 19 classes. Each country maps itself (Canada's CCRS; the USGS; Mexico's CONABIO, CONAFOR and INEGI) and the CEC merges the national maps into one continental map. In the CEC's words: "This map presents North American land cover at 30-meter resolution, providing a harmonized view of the physical cover of Earth's surface across Canada, the United States, and Mexico. Land cover information reflects 2020 conditions for Canada, the United States and Mexico, based on Landsat 8 satellite imagery and produced through the North American Land Change Monitoring System (NALCMS)."
 
-This collection holds the 3 30 m editions, 2010 to 2020, each a single North American cloud-optimized GeoTIFF converted from the CEC's atlas download. The 250 m editions are the sibling collection [North American Land Cover, 250 m (MODIS)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-250m/collection.json). The agent guide is [AGENTS.md](AGENTS.md).
+This collection holds the three 30 m editions, 2010 to 2020, each a single North American cloud-optimized GeoTIFF converted from the CEC's atlas download. The 250 m editions are the sibling collection [North American Land Cover, 250 m (MODIS)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-250m/collection.json). The agent guide is [AGENTS.md](AGENTS.md).
 
 <!--
 SELECT "nalcms:year" FROM read_parquet('https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-30m/items.parquet')
@@ -105,15 +105,15 @@ The 19 classes are the NALCMS level II classes, defined with the FAO Land Cover 
 | 18 | Water | `#4C70A3` | 7.66% | 7.67% | 7.82% |
 | 19 | Snow and ice | `#FFFAFF` | 1.17% | 1.15% | 1.15% |
 
-Value 0 is outside the mapped area (ocean, Greenland and the rest of the world) and is the nodata value of every COG. The CEC's GeoTIFFs declare 127 as nodata, a value no pixel holds; the COGs declare 0 instead. Pixel values are unchanged.
+Value 0 is outside the mapped area (ocean, Greenland and the rest of the world) and is the nodata value of every COG. The CEC's GeoTIFFs declare another nodata value, which no pixel holds (2010: 127; 2015: 127; 2020: 127); the COGs declare 0 instead. Pixel values are unchanged.
 
 ## Accuracy and limitations
 
 - Each country used its own classification method, imagery and ancillary data, and the CEC merged four map sections (Alaska, Canada, the conterminous United States and Mexico). Formal accuracy assessments exist for some sections only; the metadata page (`metadata-html`) gives each section's.
 - An edition's year is nominal. 2010 30 m, in the CEC's words: "Canada selected most images from 2010, with a few from 2009 and 2011; the United States primarily used 2011 imagery; and Mexico used all available images from 2010." 2015: "Canada relied mainly on 2015 imagery with some scenes from 2014 and 2016; the United States used mainly 2016 imagery with some scenes from 2015 and 2017; and Mexico used all available RapidEye imagery collected between January and December 2015." 2020 (version 2): "This 30-meter dataset reflects land cover information for 2020 from Mexico and Canada, and 2021 over the conterminous United States and Alaska." Version 1 had 2019 for the conterminous United States.
-- Editions are revised: CEC replaced earlier versions with the ones here (see the version column). The CEC's own change maps (2010-2015, 2015-2020) are separate products, not mirrored here.
+- Editions are revised: CEC replaced earlier versions with the ones here (see the version column). The CEC's own 30 m change maps (2010-2015, 2015-2020) are separate products, not mirrored here.
 - Hawaii is not in the North American files. Greenland, Caribbean islands and Central America south of Mexico are outside the map.
-- The CEC's metadata gives the intended use: "Intended for continental-scale reference."
+- The CEC's metadata gives the scale: "Intended for continental-scale reference." It lists these applications: "Land cover review and continental- to national-scale mapping"; "Environmental monitoring and change detection over time"; "Spatial analysis and integration with other thematic layers in the North American Environmental Atlas"; "Supporting cross-border environmental cooperation and policy-making among North American nations".
 
 ## Provenance
 

@@ -72,7 +72,7 @@ python tools/convert.py nalcms-2010-30m nalcms-2015-30m nalcms-2020-30m --work /
 python tools/make_overview.py nalcms-2005-250m nalcms-2010-30m nalcms-2015-30m --data work/data
 python tools/make_overview.py nalcms-2010-250m nalcms-2020-30m --data work/data --web
 python tools/make_thumbnail.py work/data/nalcms-2020-30m/overview.tif catalog/land-cover-30m/thumbnail.png
-python tools/make_thumbnail.py work/data/nalcms-2010-250m/overview.tif catalog/land-cover-250m/thumbnail.png
+python tools/make_thumbnail.py work/data/nalcms-2010-250m/overview.tif catalog/land-cover-250m/thumbnail.png 250
 python tools/build_catalog.py --data work/data
 CI_LIGHT=1 python tests/run_all.py
 ```
@@ -87,7 +87,7 @@ documents).
 | `tools/upstream.py` | Finds the land cover pages of the CEC's atlas and HEADs each edition's zip |
 | `tools/convert.py` | Downloads an edition, writes the COG, compares every pixel, writes `state/<edition>.json` |
 | `tools/make_overview.py` | Builds an edition's web overview and footprint; with `--web`, its full-resolution web COG |
-| `tools/make_thumbnail.py` | Renders a collection thumbnail (North America over Esri World Light Gray) |
+| `tools/make_thumbnail.py` | Renders a collection thumbnail over Esri World Light Gray (30 m: North America; 250 m: the prairies and Great Lakes) |
 | `tools/icon.py` | Draws the catalog icon from four NALCMS class colours (not a CEC logo) |
 | `tools/build_catalog.py` | Writes every STAC object, index, README, agent guide and style |
 | `tools/quickstart.py` | Runs the documented quickstart against the publication and records its output |

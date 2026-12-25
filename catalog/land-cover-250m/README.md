@@ -4,7 +4,7 @@
 
 The Commission for Environmental Cooperation (CEC) and its partners in the [North American Land Change Monitoring System](https://www.cec.org/north-american-land-change-monitoring-system/) (NALCMS) map land cover across Canada, the United States and Mexico in one legend of 19 classes. Each country maps itself (Canada's CCRS; the USGS; Mexico's CONABIO, CONAFOR and INEGI) and the CEC merges the national maps into one continental map. In the CEC's words: "This map of North American land cover at a spatial resolution of 250 meters provides a harmonized view of the physical cover of Earth's surface across the continent based on 2010 Moderate Resolution Imaging Spectroradiometer (MODIS) satellite imagery."
 
-This collection holds the 2 250 m editions, 2005 to 2010, each a single North American cloud-optimized GeoTIFF converted from the CEC's atlas download. The 30 m editions are the sibling collection [North American Land Cover, 30 m (Landsat)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-30m/collection.json). The agent guide is [AGENTS.md](AGENTS.md).
+This collection holds the two 250 m editions, 2005 to 2010, each a single North American cloud-optimized GeoTIFF converted from the CEC's atlas download. The 30 m editions are the sibling collection [North American Land Cover, 30 m (Landsat)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-30m/collection.json). The agent guide is [AGENTS.md](AGENTS.md).
 
 <!--
 SELECT "nalcms:year" FROM read_parquet('https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-250m/items.parquet')
@@ -75,7 +75,7 @@ It printed, on 2026-12-25:
 2010: urban and built-up 571.5 km2 of 1,600 km2
 ```
 
-The CEC made the 2010 map by updating the 2005 one where it detected change: "This 2010 data set was produced by updating the 2005 data to show land cover changes as determined from more recent data." It calls the result "a conservative estimate of change", so a difference between the editions is the CEC's mapped change.
+The CEC made the 2010 map by updating the 2005 one where each country detected change: "This 2010 data set was produced by updating the 2005 data to show land cover changes as determined from more recent data." A difference between the editions is that mapped change, with each country's own method and error: for Mexico's change mask the CEC reports "the overall accuracy was 80 percent, with a commission error rate of 20 percent and a omission error rate of 50 percent".
 
 ## Classes
 
@@ -103,15 +103,15 @@ The 19 classes are the NALCMS level II classes, defined with the FAO Land Cover 
 | 18 | Water | `#4C70A3` | 6.10% | 6.11% |
 | 19 | Snow and ice | `#FFFAFF` | 1.45% | 1.45% |
 
-Value 0 is outside the mapped area (ocean, Greenland and the rest of the world) and is the nodata value of every COG. The CEC's GeoTIFFs declare -128, 128 as nodata, a value no pixel holds; the COGs declare 0 instead. Pixel values are unchanged.
+Value 0 is outside the mapped area (ocean, Greenland and the rest of the world) and is the nodata value of every COG. The CEC's GeoTIFFs declare another nodata value, which no pixel holds (2005: 128; 2010: -128); the COGs declare 0 instead. Pixel values are unchanged.
 
 ## Accuracy and limitations
 
 - Each country used its own classification method, imagery and ancillary data, and the CEC merged the three national maps. Formal accuracy assessments exist for some sections only; the metadata page (`metadata-html`) gives each section's.
 - An edition's year is nominal. The 2005 250 m map uses 2005 MODIS imagery. 2010 250 m: "The 2010 data show a change in classification for approximately 1 percent of the land surface" (relative to 2005).
-- Editions are revised: CEC replaced earlier versions with the ones here (see the version column). The CEC's own change maps (2010-2015, 2015-2020) are separate products, not mirrored here.
+- Editions are revised: CEC replaced earlier versions with the ones here (see the version column).
 - Hawaii is not in the North American files (the CEC's 250 m zips carry a separate Hawaii GeoTIFF, not mirrored). Greenland, Caribbean islands and Central America south of Mexico are outside the map.
-- The CEC's metadata gives the intended use: "Intended for continental-scale reference."
+- The CEC's metadata gives the scale: "Intended for continental-scale reference." It lists these applications: "Land cover review and continental- to national-scale mapping"; "Environmental monitoring and change detection over time"; "Spatial analysis and integration with other thematic layers in the North American Environmental Atlas"; "Supporting cross-border environmental cooperation and policy-making among North American nations".
 
 ## Provenance
 
