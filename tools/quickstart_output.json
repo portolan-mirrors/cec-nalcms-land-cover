@@ -1,0 +1,10 @@
+{
+ "land-cover-30m": {
+  "date": "2026-12-25",
+  "output": "2010: urban and built-up 558.8 km2 of 1,599 km2\n2015: urban and built-up 585.2 km2 of 1,599 km2\n2020: urban and built-up 600.2 km2 of 1,599 km2"
+ },
+ "land-cover-250m": {
+  "date": "2026-12-25",
+  "output": "2005: urban and built-up 541.2 km2 of 1,600 km2\n2010: urban and built-up 571.5 km2 of 1,600 km2"
+ }
+}

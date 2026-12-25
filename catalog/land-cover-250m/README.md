@@ -68,6 +68,15 @@ for year, href in rows:
     print(f"{year}: urban and built-up {urban:,.1f} km2 of {codes.size * 62500 / 1e6:,.0f} km2")
 ```
 
+It printed, on 2026-12-25:
+
+```text
+2005: urban and built-up 541.2 km2 of 1,600 km2
+2010: urban and built-up 571.5 km2 of 1,600 km2
+```
+
+Differences between editions mix real change with changes of method and input imagery; see Accuracy and limitations.
+
 ## Classes
 
 The 19 classes are the NALCMS level II classes, defined with the FAO Land Cover Classification System. Names and colours are the CEC's English legend (`legend-qgis-en`); each item's `classification:classes` also gives the Spanish and French names from the CEC's attribute table. The 2005 GeoTIFF has no colour table of its own; the 2010 GeoTIFF's colour table differs from the legend by one level in 15 classes. The COGs carry the legend's colours. Shares are of the classified pixels of each edition.
