@@ -49,7 +49,7 @@ for year, href in rows:
     print(f"{year}: urban and built-up {urban:,.1f} km2 of {codes.size * 900 / 1e6:,.0f} km2")
 ```
 
-Change the class code for another class (15 Cropland, 14 Wetland, 1 to 6 forests). Differences between editions mix real change with changes of method: the CEC revised the national inputs between versions (README, Accuracy and limitations).
+Change the class code for another class (15 Cropland, 14 Wetland, 1 to 6 forests). Differences between editions mix real change with changes of method and input imagery: each country mapped each edition with its own inputs, and the CEC revised them between versions (README, Accuracy and limitations).
 
 ## Provenance and freshness
 

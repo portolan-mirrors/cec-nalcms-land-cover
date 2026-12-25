@@ -49,7 +49,7 @@ for year, href in rows:
     print(f"{year}: urban and built-up {urban:,.1f} km2 of {codes.size * 62500 / 1e6:,.0f} km2")
 ```
 
-Change the class code for another class (15 Cropland, 14 Wetland, 1 to 6 forests). Differences between editions mix real change with changes of method: the CEC revised the national inputs between versions (README, Accuracy and limitations).
+Change the class code for another class (15 Cropland, 14 Wetland, 1 to 6 forests). The CEC made the 2010 map by updating the 2005 one where it detected change: "This 2010 data set was produced by updating the 2005 data to show land cover changes as determined from more recent data." It calls the result "a conservative estimate of change", so a difference between the editions is the CEC's mapped change.
 
 ## Provenance and freshness
 

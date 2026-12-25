@@ -707,8 +707,7 @@ WHERE "proj:transform"[1] <> {res} OR "proj:transform"[5] <> -{res}
     ]
     if story:
         out += [f"It printed, on {story['date']}:", "", "```text", story["output"].rstrip(), "```",
-                "", "Differences between editions mix real change with changes of method and "
-                "input imagery; see Accuracy and limitations.", ""]
+                "", change_caveat(res), ""]
     out += [
         "## Classes",
         "",
@@ -823,6 +822,19 @@ def web_pixel_text(e: Edition) -> str:
             f"{equal:.0f} N and finer to the north")
 
 
+def change_caveat(res: int) -> str:
+    """What a difference between two editions of the collection means."""
+    if res == 30:
+        return ("Differences between editions mix real change with changes of method and input "
+                "imagery: each country mapped each edition with its own inputs, and the CEC "
+                "revised them between versions (README, Accuracy and limitations).")
+    return ("The CEC made the 2010 map by updating the 2005 one where it detected change: "
+            "\"This 2010 data set was produced by updating the 2005 data to show land cover "
+            "changes as determined from more recent data.\" It calls the result \"a "
+            "conservative estimate of change\", so a difference between the editions is "
+            "the CEC's mapped change.")
+
+
 def size_range(eds: list[Edition]) -> str:
     sizes = sorted(e.state["cog"]["size"] / 1e9 for e in eds)
     lo, hi = f"{sizes[0]:.2f}", f"{sizes[-1]:.2f}"
@@ -882,8 +894,7 @@ def collection_agents(res: int, eds: list[Edition]) -> str:
         "```",
         "",
         "Change the class code for another class (15 Cropland, 14 Wetland, 1 to 6 forests). "
-        "Differences between editions mix real change with changes of method: the CEC revised "
-        "the national inputs between versions (README, Accuracy and limitations).",
+        + change_caveat(res),
         "",
         "## Provenance and freshness",
         "",

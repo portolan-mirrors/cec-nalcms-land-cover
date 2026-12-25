@@ -75,7 +75,7 @@ It printed, on 2026-12-25:
 2010: urban and built-up 571.5 km2 of 1,600 km2
 ```
 
-Differences between editions mix real change with changes of method and input imagery; see Accuracy and limitations.
+The CEC made the 2010 map by updating the 2005 one where it detected change: "This 2010 data set was produced by updating the 2005 data to show land cover changes as determined from more recent data." It calls the result "a conservative estimate of change", so a difference between the editions is the CEC's mapped change.
 
 ## Classes
 
