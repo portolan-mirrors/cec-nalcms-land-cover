@@ -1,13 +1,15 @@
 """Render a collection's framed 3:2 PNG thumbnail from its newest edition's overview.
 
-The frame is North America from southern Mexico to the Arctic islands (centre
-102 W 48 N, 116 degrees wide) at 1024 x 683 px in Web Mercator, over the Esri
-World Light Gray canvas, from the RGBA overview with nearest-neighbour
-resampling. Where the overview's alpha is 0 (outside the map), the basemap
-shows. The render fails when less than a third of the frame is coloured, and
-the previous thumbnail is kept.
+The frame depends on the collection's resolution (FRAMES): for 30 m, North
+America from southern Mexico to the Arctic islands (centre 102 W 48 N, 116
+degrees wide); for 250 m, the prairies, boreal forest and Great Lakes
+(centre 96 W 49 N, 42 degrees wide), so the two cards differ. It renders at
+1024 x 683 px in Web Mercator, over the Esri World Light Gray canvas, from
+the RGBA overview with nearest-neighbour resampling. Where the overview's
+alpha is 0 (outside the map), the basemap shows. The render fails when less
+than a third of the frame is coloured, and the previous thumbnail is kept.
 
-    python tools/make_thumbnail.py work/data/<edition>/overview.tif catalog/<collection>/thumbnail.png
+    python tools/make_thumbnail.py work/data/<edition>/overview.tif catalog/<collection>/thumbnail.png <30|250>
 """
 from __future__ import annotations
 
@@ -75,5 +77,6 @@ def render(overview: Path, out: Path, resolution: int = 30) -> float:
 
 
 if __name__ == "__main__":
-    render(Path(sys.argv[1]), Path(sys.argv[2]).resolve(),
-           int(sys.argv[3]) if len(sys.argv) > 3 else 30)
+    if len(sys.argv) != 4 or sys.argv[3] not in ("30", "250"):
+        raise SystemExit("usage: make_thumbnail.py <overview.tif> <thumbnail.png> <30|250>")
+    render(Path(sys.argv[1]), Path(sys.argv[2]).resolve(), int(sys.argv[3]))

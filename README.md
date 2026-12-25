@@ -71,7 +71,7 @@ python tools/convert.py nalcms-2005-250m nalcms-2010-250m --work /scratch/cec --
 python tools/convert.py nalcms-2010-30m nalcms-2015-30m nalcms-2020-30m --work /scratch/cec --out work/data
 python tools/make_overview.py nalcms-2005-250m nalcms-2010-30m nalcms-2015-30m --data work/data
 python tools/make_overview.py nalcms-2010-250m nalcms-2020-30m --data work/data --web
-python tools/make_thumbnail.py work/data/nalcms-2020-30m/overview.tif catalog/land-cover-30m/thumbnail.png
+python tools/make_thumbnail.py work/data/nalcms-2020-30m/overview.tif catalog/land-cover-30m/thumbnail.png 30
 python tools/make_thumbnail.py work/data/nalcms-2010-250m/overview.tif catalog/land-cover-250m/thumbnail.png 250
 python tools/build_catalog.py --data work/data
 CI_LIGHT=1 python tests/run_all.py

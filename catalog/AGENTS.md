@@ -7,6 +7,6 @@ Two collections of the same 19-class legend: [land-cover-30m](land-cover-30m/AGE
 - Within a collection every edition shares one grid, so one window reads the same pixels in each edition.
 - `overview` and `web` assets are Web Mercator pictures and resampled codes for maps. Count pixels only in `data`.
 - Do not mix resolutions in one change analysis: the 30 m and 250 m maps come from different sensors and methods.
-- Hrefs are absolute HTTPS URLs on data.source.coop, which serves byte ranges and CORS; no credentials are needed.
+- Hrefs in `items.parquet` are absolute HTTPS URLs on data.source.coop; those in the item and collection JSON are relative to the file. data.source.coop serves byte ranges and CORS, and no credentials are needed.
 - Cite each edition with its `sci:citation`.
 - Freshness: each item links its CEC zip (`via`) and records its `Last-Modified` (`nalcms:source_updated`); a weekly job checks for new editions ([repository](https://github.com/portolan-mirrors/cec-nalcms-land-cover)).

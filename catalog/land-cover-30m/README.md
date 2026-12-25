@@ -77,7 +77,7 @@ It printed, on 2026-12-25:
 2020: urban and built-up 600.2 km2 of 1,599 km2
 ```
 
-Differences between editions mix real change with changes of method and input imagery: each country mapped each edition with its own inputs, and the CEC revised them between versions (README, Accuracy and limitations).
+Differences between editions mix real change with changes of method and input imagery: each country mapped each edition with its own inputs, and the CEC revised them between versions. See Accuracy and limitations.
 
 ## Classes
 

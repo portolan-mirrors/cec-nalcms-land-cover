@@ -28,11 +28,12 @@ import rasterio
 from rasterio.warp import transform
 from rasterio.windows import from_bounds
 
-base = "https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-250m"
+items = "https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-250m/items.parquet"
+collection = "https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-250m/collection.json"
 names = {c["value"]: c["title"] for c in json.load(urllib.request.urlopen(
-    f"{base}/collection.json"))["item_assets"]["data"]["classification:classes"]}
+    collection))["item_assets"]["data"]["classification:classes"]}
 (first, a), *_, (last, b) = duckdb.execute(f"""
-    SELECT "nalcms:year", assets.data.href FROM read_parquet('{base}/items.parquet')
+    SELECT "nalcms:year", assets.data.href FROM read_parquet('{items}')
     ORDER BY 1
 """).fetchall()
 
@@ -52,4 +53,4 @@ for n, p in sorted(changed, reverse=True)[:5]:
           f"({first} to {last})")
 ```
 
-The CEC made the 2010 map by updating the 2005 one where each country detected change: "This 2010 data set was produced by updating the 2005 data to show land cover changes as determined from more recent data." A difference between the editions is that mapped change, with each country's own method and error: for Mexico's change mask the CEC reports "the overall accuracy was 80 percent, with a commission error rate of 20 percent and a omission error rate of 50 percent".
+The CEC made the 2010 map by updating the 2005 one where each country detected change: "This 2010 data set was produced by updating the 2005 data to show land cover changes as determined from more recent data." A difference between the editions is that mapped change, with each country's own method and error: for Mexico's change mask the CEC reports "the overall accuracy was 80 percent, with a commission error rate of 20 percent and a omission error rate of 50 percent". The README's Accuracy and limitations has more.

@@ -41,6 +41,8 @@ def localize(code: str) -> str:
     local = str((ROOT / LOCAL).resolve())
     for coll in ("land-cover-30m", "land-cover-250m"):
         code = code.replace(f"{PUBLIC}/{coll}/items.parquet", f"{local}/{coll}/items.parquet")
+        code = code.replace(f"{PUBLIC}/{coll}/collection.json",
+                            f"file://{local}/{coll}/collection.json")
     return code
 
 

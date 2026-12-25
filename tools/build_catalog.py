@@ -710,7 +710,7 @@ WHERE "proj:transform"[1] <> {res} OR "proj:transform"[5] <> -{res}
     ]
     if story:
         out += [f"It printed, on {story['date']}:", "", "```text", story["output"].rstrip(), "```",
-                "", change_caveat(res), ""]
+                "", change_caveat(res) + " See Accuracy and limitations.", ""]
     out += [
         "## Classes",
         "",
@@ -838,7 +838,7 @@ def change_caveat(res: int) -> str:
     if res == 30:
         return ("Differences between editions mix real change with changes of method and input "
                 "imagery: each country mapped each edition with its own inputs, and the CEC "
-                "revised them between versions (README, Accuracy and limitations).")
+                "revised them between versions.")
     return ("The CEC made the 2010 map by updating the 2005 one where each country detected "
             "change: \"This 2010 data set was produced by updating the 2005 data to show land "
             "cover changes as determined from more recent data.\" A difference between the "
@@ -856,11 +856,12 @@ import rasterio
 from rasterio.warp import transform
 from rasterio.windows import from_bounds
 
-base = "{base}"
+items = "{base}/items.parquet"
+collection = "{base}/collection.json"
 names = {{c["value"]: c["title"] for c in json.load(urllib.request.urlopen(
-    f"{{base}}/collection.json"))["item_assets"]["data"]["classification:classes"]}}
+    collection))["item_assets"]["data"]["classification:classes"]}}
 (first, a), *_, (last, b) = duckdb.execute(f"""
-    SELECT "nalcms:year", assets.data.href FROM read_parquet('{{base}}/items.parquet')
+    SELECT "nalcms:year", assets.data.href FROM read_parquet('{{items}}')
     ORDER BY 1
 """).fetchall()
 
@@ -922,7 +923,7 @@ def collection_agents(res: int, eds: list[Edition]) -> str:
         TRANSITIONS.format(base=f"{PUBLIC}/{meta['id']}", area=res * res).rstrip(),
         "```",
         "",
-        change_caveat(res),
+        change_caveat(res) + " The README's Accuracy and limitations has more.",
     ]
     return "\n".join(out)
 
@@ -1014,8 +1015,9 @@ def root_agents(colls: dict[int, list[Edition]]) -> str:
         "Count pixels only in `data`.",
         "- Do not mix resolutions in one change analysis: the 30 m and 250 m maps come from "
         "different sensors and methods.",
-        "- Hrefs are absolute HTTPS URLs on data.source.coop, which serves byte ranges and "
-        "CORS; no credentials are needed.",
+        "- Hrefs in `items.parquet` are absolute HTTPS URLs on data.source.coop; those in the "
+        "item and collection JSON are relative to the file. data.source.coop serves byte "
+        "ranges and CORS, and no credentials are needed.",
         "- Cite each edition with its `sci:citation`.",
         "- Freshness: each item links its CEC zip (`via`) and records its `Last-Modified` "
         f"(`nalcms:source_updated`); a weekly job checks for new editions ([repository]({REPO})).",

@@ -28,11 +28,12 @@ import rasterio
 from rasterio.warp import transform
 from rasterio.windows import from_bounds
 
-base = "https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-30m"
+items = "https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-30m/items.parquet"
+collection = "https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-30m/collection.json"
 names = {c["value"]: c["title"] for c in json.load(urllib.request.urlopen(
-    f"{base}/collection.json"))["item_assets"]["data"]["classification:classes"]}
+    collection))["item_assets"]["data"]["classification:classes"]}
 (first, a), *_, (last, b) = duckdb.execute(f"""
-    SELECT "nalcms:year", assets.data.href FROM read_parquet('{base}/items.parquet')
+    SELECT "nalcms:year", assets.data.href FROM read_parquet('{items}')
     ORDER BY 1
 """).fetchall()
 
@@ -52,4 +53,4 @@ for n, p in sorted(changed, reverse=True)[:5]:
           f"({first} to {last})")
 ```
 
-Differences between editions mix real change with changes of method and input imagery: each country mapped each edition with its own inputs, and the CEC revised them between versions (README, Accuracy and limitations).
+Differences between editions mix real change with changes of method and input imagery: each country mapped each edition with its own inputs, and the CEC revised them between versions. The README's Accuracy and limitations has more.

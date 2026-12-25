@@ -75,7 +75,7 @@ It printed, on 2026-12-25:
 2010: urban and built-up 571.5 km2 of 1,600 km2
 ```
 
-The CEC made the 2010 map by updating the 2005 one where each country detected change: "This 2010 data set was produced by updating the 2005 data to show land cover changes as determined from more recent data." A difference between the editions is that mapped change, with each country's own method and error: for Mexico's change mask the CEC reports "the overall accuracy was 80 percent, with a commission error rate of 20 percent and a omission error rate of 50 percent".
+The CEC made the 2010 map by updating the 2005 one where each country detected change: "This 2010 data set was produced by updating the 2005 data to show land cover changes as determined from more recent data." A difference between the editions is that mapped change, with each country's own method and error: for Mexico's change mask the CEC reports "the overall accuracy was 80 percent, with a commission error rate of 20 percent and a omission error rate of 50 percent". See Accuracy and limitations.
 
 ## Classes
 
