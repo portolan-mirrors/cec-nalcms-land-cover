@@ -35,8 +35,10 @@ Each item has:
   class's pixel count with the CEC's attribute table;
 - a Web Mercator RGBA overview at zoom 8;
 - for the newest edition of each resolution, a Web Mercator COG of the class
-  codes finer than the source pixels (zoom 12 for 30 m, zoom 10 for 250 m),
-  which the collection's MapLibre style draws above zoom 8;
+  codes, which the collection's MapLibre style draws above zoom 8: zoom 10
+  for 250 m (finer than the source pixels everywhere) and zoom 12 for 30 m
+  (37 m on the ground at the map's southern edge, 30 m at 38 N, finer to
+  the north);
 - the CEC's documents from the zips: metadata page, citation file, terms of
   use, class definitions, QGIS and ArcGIS legends, and the PDF map. The
   source zips are linked (`via`).

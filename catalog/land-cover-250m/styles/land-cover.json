@@ -1,0 +1,59 @@
+{
+ "version": 8,
+ "name": "North American Land Cover 2010, 250 m",
+ "metadata": {
+  "portolan:description": "The CEC's 2010 250 m land cover in the CEC's legend colours over Esri World Light Gray: the zoom-8 overview below zoom 8, the full-resolution Web Mercator COG (zoom 10) from zoom 8. Pixels outside the mapped area are transparent. Needs maplibre-cog-protocol for cog:// sources."
+ },
+ "center": [
+  -100,
+  50
+ ],
+ "zoom": 2.5,
+ "sources": {
+  "basemap": {
+   "type": "raster",
+   "tileSize": 256,
+   "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+   "tiles": [
+    "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+   ]
+  },
+  "overview": {
+   "type": "raster",
+   "tileSize": 256,
+   "url": "cog://https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-250m/nalcms-2010-250m/overview.tif",
+   "attribution": "Commission for Environmental Cooperation (CEC), NALCMS, CC BY 4.0"
+  },
+  "full": {
+   "type": "raster",
+   "tileSize": 256,
+   "url": "cog://https://data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-250m/nalcms-2010-250m/web.tif",
+   "attribution": "Commission for Environmental Cooperation (CEC), NALCMS, CC BY 4.0"
+  }
+ },
+ "layers": [
+  {
+   "id": "basemap",
+   "type": "raster",
+   "source": "basemap"
+  },
+  {
+   "id": "land-cover-overview",
+   "type": "raster",
+   "source": "overview",
+   "maxzoom": 8,
+   "paint": {
+    "raster-resampling": "nearest"
+   }
+  },
+  {
+   "id": "land-cover",
+   "type": "raster",
+   "source": "full",
+   "minzoom": 8,
+   "paint": {
+    "raster-resampling": "nearest"
+   }
+  }
+ ]
+}

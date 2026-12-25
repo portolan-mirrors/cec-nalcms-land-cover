@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import shutil
 import sys
@@ -336,10 +337,8 @@ def item_for(e: Edition, newest: bool) -> dict:
             "roles": ["visual"],
             "title": f"Land cover {e.year}, class codes in Web Mercator zoom {web['zoom']}",
             "description": (
-                f"The class codes warped to Web Mercator at zoom {web['zoom']} (about "
-                f"{round(web['transform'][0])} m a pixel at the equator, finer than the "
-                f"{e.res} m pixels across North America) by mode resampling, with the CEC's "
-                "colour table and nodata 0. For web maps: the collection's style draws it "
+                f"The class codes warped to Web Mercator at zoom {web['zoom']} by mode "
+                f"resampling ({web_pixel_text(e)}), with the CEC's colour table and nodata 0. For web maps: the collection's style draws it "
                 "above zoom 8. Use the `data` asset for analysis, which is the CEC's own grid "
                 "with no resampling."),
             "file:size": web["size"],
@@ -551,6 +550,9 @@ def collection_for(res: int, eds: list[Edition]) -> dict:
                      "raster:spatial_resolution": res,
                      "classification:classes": classes_for(latest)},
             "overview": {"type": COG, "roles": ["overview"], "title": "Web overview, zoom 8"},
+            "web": {"type": COG, "roles": ["visual"], "data_type": "uint8", "nodata": 0,
+                    "title": "Class codes in Web Mercator (newest edition only)",
+                    "classification:classes": classes_for(latest)},
         },
         "links": [
             {"rel": "root", "href": "../catalog.json", "type": "application/json", "title": TITLE},
@@ -679,7 +681,7 @@ SELECT 0 FROM (SELECT count(*) AS n FROM read_parquet('{items}')) WHERE n <> {le
         "|---|---|",
         f"| `data` | The class codes: one uint8 band, the CEC's colour table embedded, nodata 0, {res} m, in the CEC's Lambert azimuthal equal-area projection |",
         "| `overview` | A Web Mercator RGBA picture at zoom 8 for maps |",
-        f"| `web` | The newest edition only: the class codes in Web Mercator at zoom {latest.state['web']['zoom']}, which the style draws at full resolution |",
+        f"| `web` | The newest edition only: the class codes in Web Mercator at zoom {latest.state['web']['zoom']} ({web_pixel_text(latest)}), which the style draws above zoom 8 |",
         "| `metadata-html`, `citation`, `terms-of-use`, `class-definitions*`, `legend-qgis-*`, `legend-arcgis-*`, `map-pdf` | The CEC's documents from the edition's zips, copied unchanged |",
         "",
         edition_table(eds),
@@ -806,6 +808,25 @@ def year_note(e: Edition) -> str:
     return YEAR_NOTES.get(e.id, f"See the {e.year} metadata page for the imagery years.")
 
 
+def web_pixel_text(e: Edition) -> str:
+    """How a web COG pixel compares on the ground with the edition's pixels."""
+    size = e.state["web"]["transform"][0]
+    south = e.state["footprint"][1]
+    at_south = size * math.cos(math.radians(south))
+    if at_south <= e.res:
+        return (f"{at_south:.0f} m on the ground at the map's southern edge and finer to the "
+                f"north, so finer than the {e.res} m pixels everywhere")
+    equal = math.degrees(math.acos(e.res / size))
+    return (f"{at_south:.0f} m on the ground at the map's southern edge, {e.res} m at "
+            f"{equal:.0f} N and finer to the north")
+
+
+def pixels_text(e: Edition) -> str:
+    rows, cols = e.state["cog"]["shape"]
+    n = rows * cols
+    return f"{n / 1e9:.1f} billion" if n >= 1e9 else f"{n / 1e6:.0f} million"
+
+
 def collection_agents(res: int, eds: list[Edition]) -> str:
     meta = COLLECTIONS[res]
     items = f"{PUBLIC}/{meta['id']}/items.parquet"
@@ -841,10 +862,11 @@ def collection_agents(res: int, eds: list[Edition]) -> str:
         "edition.",
         "- The `overview` and `web` assets are for maps (Web Mercator, resampled). Count pixels "
         "only in `data`.",
-        "- A 30 m edition is 66 billion pixels: window to your area. The internal overviews are "
-        "mode-resampled class codes, so a decimated read (`out_shape=`) keeps codes valid."
-        if res == 30 else
-        "- A 250 m edition is 1.3 billion pixels and about 60 MB: reading it whole is fine.",
+        f"- A {res} m edition is {pixels_text(eds[-1])} pixels and "
+        f"{eds[-1].state['cog']['size'] / 1e9:.2f} GB: "
+        + ("window to your area. The internal overviews are mode-resampled class codes, so a "
+           "decimated read (`out_shape=`) keeps codes valid." if res == 30 else
+           "reading it whole is fine."),
         "",
         "## Recipe: urban land in a window, every edition",
         "",

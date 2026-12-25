@@ -1,0 +1,478 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/classification/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+ ],
+ "id": "nalcms-2015-30m",
+ "collection": "land-cover-30m",
+ "bbox": [
+  -180.0,
+  14.5251,
+  -52.608,
+  83.1407
+ ],
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -180.0,
+     14.5251
+    ],
+    [
+     -52.608,
+     14.5251
+    ],
+    [
+     -52.608,
+     83.1407
+    ],
+    [
+     -180.0,
+     83.1407
+    ],
+    [
+     -180.0,
+     14.5251
+    ]
+   ]
+  ]
+ },
+ "properties": {
+  "title": "North American Land Cover 2015, 30 m (version 4)",
+  "description": "This map of North American land cover at a spatial resolution of 30 meters provides a harmonized view of the physical cover of Earth's surface across the continent, based on 2015 Landsat satellite imagery for Canada and the United States, and RapidEye imagery for Mexico.",
+  "datetime": null,
+  "start_datetime": "2015-01-01T00:00:00Z",
+  "end_datetime": "2015-12-31T23:59:59Z",
+  "proj:code": null,
+  "proj:wkt2": "PROJCRS[\"WGS_1984_Lambert_Azimuthal_Equal_Area\",BASEGEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4326]],CONVERSION[\"unnamed\",METHOD[\"Lambert Azimuthal Equal Area\",ID[\"EPSG\",9820]],PARAMETER[\"Latitude of natural origin\",45,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"easting\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"northing\",north,ORDER[2],LENGTHUNIT[\"metre\",1]]]",
+  "proj:shape": [
+   255000,
+   259000
+  ],
+  "proj:transform": [
+   30.0,
+   0.0,
+   -4410000.0,
+   0.0,
+   -30.0,
+   4310000.000000002
+  ],
+  "proj:bbox": [
+   -4410000.0,
+   -3339999.999999998,
+   3360000.0,
+   4310000.000000002
+  ],
+  "gsd": 30,
+  "nalcms:year": 2015,
+  "nalcms:version": 4,
+  "nalcms:resolution": 30,
+  "nalcms:source_updated": "2026-09-15T20:19:14Z",
+  "sci:citation": "Commission for Environmental Cooperation (CEC). 2024. \"North American Environmental Atlas - Land Cover 2015 30m\". North American Land Change Monitoring System. Canada Centre for Remote Sensing (CCRS), U.S. Geological Survey (USGS), Comisión Nacional para el Conocimiento y Uso de la Biodiversidad (CONABIO), Comisión Nacional Forestal (CONAFOR), Instituto Nacional de Estadística y Geografía (INEGI). Ed. 4.0, Raster digital data [30-m]. Available at https://www.cec.org/north-american-environmental-atlas/land-cover-30m-2015-landsat-and-rapideye/"
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "CEC North American Land Cover (NALCMS)"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "North American Land Cover, 30 m (Landsat)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "North American Land Cover, 30 m (Landsat)"
+  },
+  {
+   "rel": "license",
+   "href": "https://creativecommons.org/licenses/by/4.0/",
+   "type": "text/html",
+   "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.cec.org/north-american-environmental-atlas/land-cover-30m-2015-landsat-and-rapideye/",
+   "type": "text/html",
+   "title": "CEC atlas page of the 2015 30 m map"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.cec.org/files/atlas_layers/1_terrestrial_ecosystems/1_01_1_land_cover_2015_30m/land_cover_2015v4_30m_tif.zip",
+   "type": "application/zip",
+   "title": "CEC's North American GeoTIFF zip, version 4 (3.85 GB; this item's source)"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/cec-nalcms-land-cover/land-cover-30m/nalcms-2015-30m/nalcms-2015-30m.json",
+   "type": "text/html",
+   "title": "Open in the data browser"
+  }
+ ],
+ "assets": {
+  "data": {
+   "href": "./NA_NALCMS_landcover_2015v4_30m.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "data",
+    "visual"
+   ],
+   "title": "Land cover 2015, 30 m class codes (COG)",
+   "description": "The CEC's North American 30 m GeoTIFF `NA_NALCMS_landcover_2015v4_30m.tif` converted to a cloud-optimized GeoTIFF: one uint8 band of NALCMS class codes (1-19), the CEC's legend colours embedded as a colour table, DEFLATE, 512 px blocks, internal overviews by mode resampling, nodata 0, and the CEC's Lambert azimuthal equal-area projection kept as it is. Every pixel was compared with the CEC's file after conversion.",
+   "file:size": 3748069274,
+   "file:checksum": "122051a7caccf2f2d4abd6afc540752eae8f131a354d9345da38b29b91d7477df389",
+   "data_type": "uint8",
+   "nodata": 0,
+   "raster:spatial_resolution": 30,
+   "raster:sampling": "area",
+   "classification:classes": [
+    {
+     "value": 0,
+     "name": "no_data",
+     "title": "No data (outside the mapped area)",
+     "color_hint": "000000",
+     "nodata": true,
+     "description": "Value 0 has no class name in the CEC's attribute table: the ocean, Greenland and everything else outside Canada, the United States and Mexico. The COGs declare 0 as nodata."
+    },
+    {
+     "value": 1,
+     "name": "temperate_or_sub_polar_needleleaf_forest",
+     "title": "Temperate or sub-polar needleleaf forest",
+     "color_hint": "003D00",
+     "description": "NALCMS level II class 1. Spanish: \"Bosque de coníferas templado o subpolar\"; French: \"Forêt de conifères tempérée ou subpolaire\" (the CEC's attribute table)."
+    },
+    {
+     "value": 2,
+     "name": "sub_polar_taiga_needleleaf_forest",
+     "title": "Sub-polar taiga needleleaf forest",
+     "color_hint": "949C70",
+     "description": "NALCMS level II class 2. Spanish: \"Bosque de coníferas (taiga) subpolar\"; French: \"Forêt de conifères (taïga) ou subpolaire\" (the CEC's attribute table)."
+    },
+    {
+     "value": 3,
+     "name": "tropical_or_sub_tropical_broadleaf_evergreen_forest",
+     "title": "Tropical or sub-tropical broadleaf evergreen forest",
+     "color_hint": "006300",
+     "description": "NALCMS level II class 3. Spanish: \"Bosque de latifoliadas perennifolio tropical o subtropical\"; French: \"Forêt de feuillus sempervirente tropicale ou subtropicale\" (the CEC's attribute table)."
+    },
+    {
+     "value": 4,
+     "name": "tropical_or_sub_tropical_broadleaf_deciduous_forest",
+     "title": "Tropical or sub-tropical broadleaf deciduous forest",
+     "color_hint": "1EAB05",
+     "description": "NALCMS level II class 4. Spanish: \"Bosque de latifoliadas caducifolio tropical o subtropical\"; French: \"Forêt de feuillus caducifoliée tropicale ou subtropicale\" (the CEC's attribute table)."
+    },
+    {
+     "value": 5,
+     "name": "temperate_or_sub_polar_broadleaf_deciduous_forest",
+     "title": "Temperate or sub-polar broadleaf deciduous forest",
+     "color_hint": "148C3D",
+     "description": "NALCMS level II class 5. Spanish: \"Bosque de latifoliadas caducifolio templado o subpolar\"; French: \"Forêt de feuillus caducifoliée tempérée ou subpolaire\" (the CEC's attribute table)."
+    },
+    {
+     "value": 6,
+     "name": "mixed_forest",
+     "title": "Mixed forest",
+     "color_hint": "5C752B",
+     "description": "NALCMS level II class 6. Spanish: \"Bosque mixto\"; French: \"Forêt mixte\" (the CEC's attribute table)."
+    },
+    {
+     "value": 7,
+     "name": "tropical_or_sub_tropical_shrubland",
+     "title": "Tropical or sub-tropical shrubland",
+     "color_hint": "B39E2B",
+     "description": "NALCMS level II class 7. Spanish: \"Matorral tropical o subtropical\"; French: \"Arbustaie tropicale ou subtropicale\" (the CEC's attribute table)."
+    },
+    {
+     "value": 8,
+     "name": "temperate_or_sub_polar_shrubland",
+     "title": "Temperate or sub-polar shrubland",
+     "color_hint": "B38A33",
+     "description": "NALCMS level II class 8. Spanish: \"Matorral templado o subpolar\"; French: \"Arbustaie tempérée ou subpolaire\" (the CEC's attribute table)."
+    },
+    {
+     "value": 9,
+     "name": "tropical_or_sub_tropical_grassland",
+     "title": "Tropical or sub-tropical grassland",
+     "color_hint": "E8DC5E",
+     "description": "NALCMS level II class 9. Spanish: \"Pastizal tropical o subtropical\"; French: \"Prairie tropicale ou subtropicale\" (the CEC's attribute table)."
+    },
+    {
+     "value": 10,
+     "name": "temperate_or_sub_polar_grassland",
+     "title": "Temperate or sub-polar grassland",
+     "color_hint": "E1CF8A",
+     "description": "NALCMS level II class 10. Spanish: \"Pastizal templado o subpolar\"; French: \"Prairie tempérée ou subpolaire\" (the CEC's attribute table)."
+    },
+    {
+     "value": 11,
+     "name": "sub_polar_or_polar_shrubland_lichen_moss",
+     "title": "Sub-polar or polar shrubland-lichen-moss",
+     "color_hint": "9C7554",
+     "description": "NALCMS level II class 11. Spanish: \"Matorral con líquenes y musgos subpolar o polar\"; French: \"Arbustaie à lichens et à mousses polaire ou subpolaire\" (the CEC's attribute table)."
+    },
+    {
+     "value": 12,
+     "name": "sub_polar_or_polar_grassland_lichen_moss",
+     "title": "Sub-polar or polar grassland-lichen-moss",
+     "color_hint": "BAD48F",
+     "description": "NALCMS level II class 12. Spanish: \"Pastizal con líquenes y musgos subpolar o polar\"; French: \"Prairie à lichens et à mousses polaire ou subpolaire\" (the CEC's attribute table)."
+    },
+    {
+     "value": 13,
+     "name": "sub_polar_or_polar_barren_lichen_moss",
+     "title": "Sub-polar or polar barren-lichen-moss",
+     "color_hint": "408A70",
+     "description": "NALCMS level II class 13. Spanish: \"Suelo desnudo con líquenes y musgos subpolar o polar\"; French: \"Lande à lichens et à mousses polaire ou subpolaire\" (the CEC's attribute table)."
+    },
+    {
+     "value": 14,
+     "name": "wetland",
+     "title": "Wetland",
+     "color_hint": "6BA38A",
+     "description": "NALCMS level II class 14. Spanish: \"Humedal\"; French: \"Terre humide\" (the CEC's attribute table)."
+    },
+    {
+     "value": 15,
+     "name": "cropland",
+     "title": "Cropland",
+     "color_hint": "E6AE66",
+     "description": "NALCMS level II class 15. Spanish: \"Suelo agrícola\"; French: \"Terre agricole\" (the CEC's attribute table)."
+    },
+    {
+     "value": 16,
+     "name": "barren_land",
+     "title": "Barren land",
+     "color_hint": "A8ABAE",
+     "description": "NALCMS level II class 16. Spanish: \"Suelo desnudo\"; French: \"Terre stérile\" (the CEC's attribute table)."
+    },
+    {
+     "value": 17,
+     "name": "urban_and_built_up",
+     "title": "Urban and built-up",
+     "color_hint": "DC2126",
+     "description": "NALCMS level II class 17. Spanish: \"Asentamiento humano\"; French: \"Milieu urbain et bâti\" (the CEC's attribute table)."
+    },
+    {
+     "value": 18,
+     "name": "water",
+     "title": "Water",
+     "color_hint": "4C70A3",
+     "description": "NALCMS level II class 18. Spanish: \"Cuerpo de agua\"; French: \"Eau\" (the CEC's attribute table)."
+    },
+    {
+     "value": 19,
+     "name": "snow_and_ice",
+     "title": "Snow and ice",
+     "color_hint": "FFFAFF",
+     "description": "NALCMS level II class 19. Spanish: \"Nieve y hielo\"; French: \"Neige et glace\" (the CEC's attribute table)."
+    }
+   ]
+  },
+  "overview": {
+   "href": "./overview.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "overview"
+   ],
+   "title": "Land cover 2015, web overview (Web Mercator zoom 8)",
+   "description": "8-bit RGBA in the CEC's legend colours, alpha 0 outside the mapped area, in Web Mercator at zoom 8 (about 611 m a pixel at the equator, 390 m at 50 N). Built from the COG's mode overviews by tools/make_overview.py. Its pixels are colours, not class codes.",
+   "file:size": 58207588,
+   "file:checksum": "1220935a6fcf322db75906d96ec359ef1684f6f213c3674d7ff025956c176f982658",
+   "proj:code": "EPSG:3857",
+   "proj:shape": [
+    28370,
+    25123
+   ],
+   "proj:bbox": [
+    -20928458.3445,
+    1459641.4921,
+    -5565838.6516,
+    18807789.4317
+   ],
+   "proj:transform": [
+    611.49622628141,
+    0.0,
+    -20928458.34448126,
+    0.0,
+    -611.49622628141,
+    18807789.43173733
+   ],
+   "gsd": 611.5,
+   "data_type": "uint8",
+   "bands": [
+    {
+     "name": "red",
+     "description": "Red of the CEC's class colour"
+    },
+    {
+     "name": "green",
+     "description": "Green of the CEC's class colour"
+    },
+    {
+     "name": "blue",
+     "description": "Blue of the CEC's class colour"
+    },
+    {
+     "name": "alpha",
+     "description": "255 where the pixel has a class, 0 elsewhere"
+    }
+   ]
+  },
+  "citation": {
+   "href": "./metadata/HowToCite_ComoCitar_CommentCiter.txt",
+   "type": "text/plain",
+   "roles": [
+    "metadata"
+   ],
+   "title": "How to cite, in English, Spanish and French (text)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 2052,
+   "file:checksum": "12202f1968e69d13b54b9ba38a6857d1878a56dfa701f83370fd503d8767b8782d58"
+  },
+  "class-definitions-en": {
+   "href": "./metadata/NALCMS_Class_Definitions_en.doc",
+   "type": "application/msword",
+   "roles": [
+    "metadata"
+   ],
+   "title": "NALCMS class definitions, English (Word)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 47104,
+   "file:checksum": "122051af1220674a332676987002af2e2b67f254348385e3dfe3a86644e493280d08"
+  },
+  "class-definitions-es": {
+   "href": "./metadata/NALCMS_Class_Definitions_es.doc",
+   "type": "application/msword",
+   "roles": [
+    "metadata"
+   ],
+   "title": "NALCMS class definitions, Spanish (Word)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 42496,
+   "file:checksum": "12202d9ad720cbb72b7dba3dfb2fb986a3e0c9be97b87ab378ebac59fb50d6323d07"
+  },
+  "class-definitions-fr": {
+   "href": "./metadata/NALCMS_Class_Definitions_fr.doc",
+   "type": "application/msword",
+   "roles": [
+    "metadata"
+   ],
+   "title": "NALCMS class definitions, French (Word)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 39936,
+   "file:checksum": "122014765ff3448bea96250934f45b09fb851e303f7152a77895caa1c746cc59039f"
+  },
+  "legend-arcgis-en": {
+   "href": "./metadata/NALCMS_Land_Cover_2015_30m_legend_19class_en.lyrx",
+   "type": "application/json",
+   "roles": [
+    "metadata"
+   ],
+   "title": "CEC legend for ArcGIS Pro, English (LYRX)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 14847,
+   "file:checksum": "1220e13fd8d646986b35d7a11b9032709dcdd7d898be9677e92ebfddfc2f3ee84fca"
+  },
+  "legend-qgis-en": {
+   "href": "./metadata/NALCMS_Land_Cover_2015_30m_legend_19class_en.qlr",
+   "type": "application/xml",
+   "roles": [
+    "metadata"
+   ],
+   "title": "CEC legend for QGIS, English (QLR)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 14929,
+   "file:checksum": "12204a43ffce421fd16fad22b8f1226e4fb65ef832224e5838b7fc346b52fdfcfcf0"
+  },
+  "legend-arcgis-es": {
+   "href": "./metadata/NALCMS_Land_Cover_2015_30m_legend_19class_es.lyrx",
+   "type": "application/json",
+   "roles": [
+    "metadata"
+   ],
+   "title": "CEC legend for ArcGIS Pro, Spanish (LYRX)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 14896,
+   "file:checksum": "1220bb4a748d8b59e279bbe434dbbe3fd6b7412764774aba42e844c37f16a785fb75"
+  },
+  "legend-qgis-es": {
+   "href": "./metadata/NALCMS_Land_Cover_2015_30m_legend_19class_es.qlr",
+   "type": "application/xml",
+   "roles": [
+    "metadata"
+   ],
+   "title": "CEC legend for QGIS, Spanish (QLR)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 15025,
+   "file:checksum": "1220a6afd3a78758d37fc565f0d845b965345df7bcd2f8b266f1abf6275c3c4d9a44"
+  },
+  "legend-arcgis-fr": {
+   "href": "./metadata/NALCMS_Land_Cover_2015_30m_legend_19class_fr.lyrx",
+   "type": "application/json",
+   "roles": [
+    "metadata"
+   ],
+   "title": "CEC legend for ArcGIS Pro, French (LYRX)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 14941,
+   "file:checksum": "1220225f0213b7ef6b12cee0d46dd36471a13ffa3dcec0edcf42ab9fc1b3c2e591ae"
+  },
+  "legend-qgis-fr": {
+   "href": "./metadata/NALCMS_Land_Cover_2015_30m_legend_19class_fr.qlr",
+   "type": "application/xml",
+   "roles": [
+    "metadata"
+   ],
+   "title": "CEC legend for QGIS, French (QLR)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 15071,
+   "file:checksum": "1220048b8bafd581942d356bf695ed5d340a4a0134d1f737668269c31274e1dde891"
+  },
+  "metadata-html": {
+   "href": "./metadata/NA_landcover_2015v4_30m_metadata.html",
+   "type": "text/html",
+   "roles": [
+    "metadata"
+   ],
+   "title": "CEC metadata page (HTML)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip.",
+   "file:size": 388794,
+   "file:checksum": "122045d744b33e884b35bc9e24ae996219886ce52418ad113a00d8b1372a3bafba8f"
+  },
+  "terms-of-use": {
+   "href": "./metadata/Terms_of_use.doc",
+   "type": "application/msword",
+   "roles": [
+    "metadata"
+   ],
+   "title": "CEC terms of use (Word)",
+   "description": "Copied unchanged from the CEC's GeoTIFF zip (spaces in the name replaced by underscores).",
+   "file:size": 32256,
+   "file:checksum": "122050566e33bef49c8b58d1df5b5d2eb16365cc204ce4e89a4426dc5b3c5a74551a"
+  },
+  "map-pdf": {
+   "href": "./metadata/NA_LandCover_2015v4_30m.pdf",
+   "type": "application/pdf",
+   "roles": [
+    "overview"
+   ],
+   "title": "CEC map of the edition (PDF)",
+   "description": "Copied unchanged from the CEC's PDF zip.",
+   "file:size": 4946797,
+   "file:checksum": "122012341fc276fd4bd73001da720fa1413d19da987da53beda98d938629136cd4e4"
+  }
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "id": "nalcms-2015-30m",
+ "year": 2015,
+ "resolution": 30,
+ "version": 4,
+ "page": "https://www.cec.org/north-american-environmental-atlas/land-cover-30m-2015-landsat-and-rapideye/",
+ "source": {
+  "url": "https://www.cec.org/files/atlas_layers/1_terrestrial_ecosystems/1_01_1_land_cover_2015_30m/land_cover_2015v4_30m_tif.zip",
+  "size": 3848528171,
+  "last_modified": "2026-09-15T20:19:14Z",
+  "sha256": "13aa6934cf6f84d5aa66f7b9717e985d1efcf0d48fd2eb0255653249593ae1b5",
+  "member": "NA_NALCMS_landcover_2015v4_30m.tif",
+  "member_size": 3299643949,
+  "dtype": "uint8",
+  "nodata": 127.0,
+  "colour_table": true,
+  "colour_table_differs": {},
+  "checked": "2026-12-25T15:00:47Z"
+ },
+ "pdf": {
+  "url": "https://www.cec.org/files/atlas_layers/1_terrestrial_ecosystems/1_01_1_land_cover_2015_30m/land_cover_2015v4_30m_pdf.zip",
+  "size": 4960443,
+  "last_modified": "2026-09-15T19:58:12Z",
+  "sha256": "fc87486ce866c4d8d1a19ff95d103c805b2c4f35219870da9be36238325b0ece"
+ },
+ "cog": {
+  "name": "NA_NALCMS_landcover_2015v4_30m.tif",
+  "size": 3748069274,
+  "sha256": "51a7caccf2f2d4abd6afc540752eae8f131a354d9345da38b29b91d7477df389",
+  "md5": "d0810506b512a97677613c400af11de0",
+  "shape": [
+   255000,
+   259000
+  ],
+  "transform": [
+   30.0,
+   0.0,
+   -4410000.0,
+   0.0,
+   -30.0,
+   4310000.000000002
+  ],
+  "bbox_native": [
+   -4410000.0,
+   -3339999.999999998,
+   3360000.0,
+   4310000.000000002
+  ],
+  "wkt2": "PROJCRS[\"WGS_1984_Lambert_Azimuthal_Equal_Area\",BASEGEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4326]],CONVERSION[\"unnamed\",METHOD[\"Lambert Azimuthal Equal Area\",ID[\"EPSG\",9820]],PARAMETER[\"Latitude of natural origin\",45,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"easting\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"northing\",north,ORDER[2],LENGTHUNIT[\"metre\",1]]]",
+  "overview_factors": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256,
+   513
+  ],
+  "options": [
+   "COMPRESS=DEFLATE",
+   "LEVEL=6",
+   "PREDICTOR=NO",
+   "BLOCKSIZE=512",
+   "BIGTIFF=IF_SAFER",
+   "OVERVIEWS=IGNORE_EXISTING",
+   "OVERVIEW_RESAMPLING=MODE",
+   "STATISTICS=YES"
+  ],
+  "gdal": "GDAL 3.8.4, released 2024/02/08"
+ },
+ "docs": [
+  {
+   "name": "HowToCite_ComoCitar_CommentCiter.txt",
+   "size": 2052,
+   "sha256": "2f1968e69d13b54b9ba38a6857d1878a56dfa701f83370fd503d8767b8782d58",
+   "md5": "36c1bb3efef070248567ebdf886c8a0c"
+  },
+  {
+   "name": "NALCMS_Class_Definitions_en.doc",
+   "size": 47104,
+   "sha256": "51af1220674a332676987002af2e2b67f254348385e3dfe3a86644e493280d08",
+   "md5": "62b5a23e123d9222f0490515e23a0dcb"
+  },
+  {
+   "name": "NALCMS_Class_Definitions_es.doc",
+   "size": 42496,
+   "sha256": "2d9ad720cbb72b7dba3dfb2fb986a3e0c9be97b87ab378ebac59fb50d6323d07",
+   "md5": "fca411ddd328fa2197e60cf110ea4d2a"
+  },
+  {
+   "name": "NALCMS_Class_Definitions_fr.doc",
+   "size": 39936,
+   "sha256": "14765ff3448bea96250934f45b09fb851e303f7152a77895caa1c746cc59039f",
+   "md5": "4e27945df546971e54be56ddc6c38735"
+  },
+  {
+   "name": "NALCMS_Land_Cover_2015_30m_legend_19class_en.lyrx",
+   "size": 14847,
+   "sha256": "e13fd8d646986b35d7a11b9032709dcdd7d898be9677e92ebfddfc2f3ee84fca",
+   "md5": "0e90a56b5e8f005e1b7f1b0ddebddd18"
+  },
+  {
+   "name": "NALCMS_Land_Cover_2015_30m_legend_19class_en.qlr",
+   "size": 14929,
+   "sha256": "4a43ffce421fd16fad22b8f1226e4fb65ef832224e5838b7fc346b52fdfcfcf0",
+   "md5": "9aef8c2dd18481cebaaa1e42ed338992"
+  },
+  {
+   "name": "NALCMS_Land_Cover_2015_30m_legend_19class_es.lyrx",
+   "size": 14896,
+   "sha256": "bb4a748d8b59e279bbe434dbbe3fd6b7412764774aba42e844c37f16a785fb75",
+   "md5": "a38578a6401970e3a08f95cb0d8a526e"
+  },
+  {
+   "name": "NALCMS_Land_Cover_2015_30m_legend_19class_es.qlr",
+   "size": 15025,
+   "sha256": "a6afd3a78758d37fc565f0d845b965345df7bcd2f8b266f1abf6275c3c4d9a44",
+   "md5": "591fe5db868ab8c911489f853c490d75"
+  },
+  {
+   "name": "NALCMS_Land_Cover_2015_30m_legend_19class_fr.lyrx",
+   "size": 14941,
+   "sha256": "225f0213b7ef6b12cee0d46dd36471a13ffa3dcec0edcf42ab9fc1b3c2e591ae",
+   "md5": "6ae95fb471e428e5454fafe1dc1c9ed8"
+  },
+  {
+   "name": "NALCMS_Land_Cover_2015_30m_legend_19class_fr.qlr",
+   "size": 15071,
+   "sha256": "048b8bafd581942d356bf695ed5d340a4a0134d1f737668269c31274e1dde891",
+   "md5": "fde50b96b65d2814e8589c773b0e68a4"
+  },
+  {
+   "name": "NA_landcover_2015v4_30m_metadata.html",
+   "size": 388794,
+   "sha256": "45d744b33e884b35bc9e24ae996219886ce52418ad113a00d8b1372a3bafba8f",
+   "md5": "e3c11c817d16b934d7b51a8f569e72da"
+  },
+  {
+   "name": "Terms_of_use.doc",
+   "size": 32256,
+   "sha256": "50566e33bef49c8b58d1df5b5d2eb16365cc204ce4e89a4426dc5b3c5a74551a",
+   "md5": "9e0ea08d1876f431a3263f91429caae0"
+  },
+  {
+   "name": "NA_LandCover_2015v4_30m.pdf",
+   "size": 4946797,
+   "sha256": "12341fc276fd4bd73001da720fa1413d19da987da53beda98d938629136cd4e4",
+   "md5": "0e46b74e466ef782aa9971c4a8589928"
+  }
+ ],
+ "classes": [
+  {
+   "value": 1,
+   "name": "Temperate or sub-polar needleleaf forest",
+   "rgb": "003D00",
+   "name_table": "Temperate or Subpolar Needleaf Forest",
+   "name_es": "Bosque de coníferas templado o subpolar",
+   "name_fr": "Forêt de conifères tempérée ou subpolaire",
+   "pixels": 4420885076
+  },
+  {
+   "value": 2,
+   "name": "Sub-polar taiga needleleaf forest",
+   "rgb": "949C70",
+   "name_table": "Subpolar Taiga Needleleaf Forest",
+   "name_es": "Bosque de coníferas (taiga) subpolar",
+   "name_fr": "Forêt de conifères (taïga) ou subpolaire",
+   "pixels": 247844538
+  },
+  {
+   "value": 3,
+   "name": "Tropical or sub-tropical broadleaf evergreen forest",
+   "rgb": "006300",
+   "name_table": "Tropical or Subtropical Broadleaf Evergreen Forest",
+   "name_es": "Bosque de latifoliadas perennifolio tropical o subtropical",
+   "name_fr": "Forêt de feuillus sempervirente tropicale ou subtropicale",
+   "pixels": 210483307
+  },
+  {
+   "value": 4,
+   "name": "Tropical or sub-tropical broadleaf deciduous forest",
+   "rgb": "1EAB05",
+   "name_table": "Tropical or Subtropical Broadleaf Deciduous Forest",
+   "name_es": "Bosque de latifoliadas caducifolio tropical o subtropical",
+   "name_fr": "Forêt de feuillus caducifoliée tropicale ou subtropicale",
+   "pixels": 250937230
+  },
+  {
+   "value": 5,
+   "name": "Temperate or sub-polar broadleaf deciduous forest",
+   "rgb": "148C3D",
+   "name_table": "Temperate or Subpolar Broadleaf Deciduous Forest",
+   "name_es": "Bosque de latifoliadas caducifolio templado o subpolar",
+   "name_fr": "Forêt de feuillus caducifoliée tempérée ou subpolaire",
+   "pixels": 1257703519
+  },
+  {
+   "value": 6,
+   "name": "Mixed forest",
+   "rgb": "5C752B",
+   "name_table": "Mixed Forest",
+   "name_es": "Bosque mixto",
+   "name_fr": "Forêt mixte",
+   "pixels": 1028121144
+  },
+  {
+   "value": 7,
+   "name": "Tropical or sub-tropical shrubland",
+   "rgb": "B39E2B",
+   "name_table": "Tropical or Subtropical Shrubland",
+   "name_es": "Matorral tropical o subtropical",
+   "name_fr": "Arbustaie tropicale ou subtropicale",
+   "pixels": 1168420159
+  },
+  {
+   "value": 8,
+   "name": "Temperate or sub-polar shrubland",
+   "rgb": "B38A33",
+   "name_table": "Temperate or Subpolar Shrubland",
+   "name_es": "Matorral templado o subpolar",
+   "name_fr": "Arbustaie tempérée ou subpolaire",
+   "pixels": 2617491992
+  },
+  {
+   "value": 9,
+   "name": "Tropical or sub-tropical grassland",
+   "rgb": "E8DC5E",
+   "name_table": "Tropical or Subtropical Grassland",
+   "name_es": "Pastizal tropical o subtropical",
+   "name_fr": "Prairie tropicale ou subtropicale",
+   "pixels": 286858021
+  },
+  {
+   "value": 10,
+   "name": "Temperate or sub-polar grassland",
+   "rgb": "E1CF8A",
+   "name_table": "Temperate or Subpolar Grassland",
+   "name_es": "Pastizal templado o subpolar",
+   "name_fr": "Prairie tempérée ou subpolaire",
+   "pixels": 1784202417
+  },
+  {
+   "value": 11,
+   "name": "Sub-polar or polar shrubland-lichen-moss",
+   "rgb": "9C7554",
+   "name_table": "Subpolar or Polar Shrubland-Lichen-Moss",
+   "name_es": "Matorral con líquenes y musgos subpolar o polar",
+   "name_fr": "Arbustaie à lichens et à mousses polaire ou subpolaire",
+   "pixels": 748445067
+  },
+  {
+   "value": 12,
+   "name": "Sub-polar or polar grassland-lichen-moss",
+   "rgb": "BAD48F",
+   "name_table": "Subpolar or Polar Grassland-Lichen-Moss",
+   "name_es": "Pastizal con líquenes y musgos subpolar o polar",
+   "name_fr": "Prairie à lichens et à mousses polaire ou subpolaire",
+   "pixels": 930068744
+  },
+  {
+   "value": 13,
+   "name": "Sub-polar or polar barren-lichen-moss",
+   "rgb": "408A70",
+   "name_table": "Subpolar or Polar Barren-Lichen-Moss",
+   "name_es": "Suelo desnudo con líquenes y musgos subpolar o polar",
+   "name_fr": "Lande à lichens et à mousses polaire ou subpolaire",
+   "pixels": 792098946
+  },
+  {
+   "value": 14,
+   "name": "Wetland",
+   "rgb": "6BA38A",
+   "name_table": "Wetland",
+   "name_es": "Humedal",
+   "name_fr": "Terre humide",
+   "pixels": 1489087310
+  },
+  {
+   "value": 15,
+   "name": "Cropland",
+   "rgb": "E6AE66",
+   "name_table": "Cropland",
+   "name_es": "Suelo agrícola",
+   "name_fr": "Terre agricole",
+   "pixels": 2877512008
+  },
+  {
+   "value": 16,
+   "name": "Barren land",
+   "rgb": "A8ABAE",
+   "name_table": "Barren Land",
+   "name_es": "Suelo desnudo",
+   "name_fr": "Terre stérile",
+   "pixels": 931204310
+  },
+  {
+   "value": 17,
+   "name": "Urban and built-up",
+   "rgb": "DC2126",
+   "name_table": "Urban and Built-up",
+   "name_es": "Asentamiento humano",
+   "name_fr": "Milieu urbain et bâti",
+   "pixels": 619746370
+  },
+  {
+   "value": 18,
+   "name": "Water",
+   "rgb": "4C70A3",
+   "name_table": "Water",
+   "name_es": "Cuerpo de agua",
+   "name_fr": "Eau",
+   "pixels": 1822191863
+  },
+  {
+   "value": 19,
+   "name": "Snow and ice",
+   "rgb": "FFFAFF",
+   "name_table": "Snow and Ice",
+   "name_es": "Nieve y hielo",
+   "name_fr": "Neige et glace",
+   "pixels": 274354418
+  }
+ ],
+ "background_pixels": 42287343561,
+ "pixels": 66045000000,
+ "metadata": {
+  "title": "North American Environmental Atlas - Land Cover 2015 30m",
+  "summary": "This map of North American land cover at a spatial resolution of 30 meters provides a harmonized view of the physical cover of Earth's surface across the continent, based on 2015 Landsat satellite imagery for Canada and the United States, and RapidEye imagery for Mexico.",
+  "credits": "Commission for Environmental Cooperation (CEC). 2024. \"North American Environmental Atlas - Land Cover 2015 30m\". North American Land Change Monitoring System. Canada Centre for Remote Sensing (CCRS), U.S. Geological Survey (USGS), Comisión Nacional para el Conocimiento y Uso de la Biodiversidad (CONABIO), Comisión Nacional Forestal (CONAFOR), Instituto Nacional de Estadística y Geografía (INEGI). Ed. 4.0, Raster digital data [30-m]."
+ },
+ "citation": "Commission for Environmental Cooperation (CEC). 2024. \"North American Environmental Atlas - Land Cover 2015 30m\". North American Land Change Monitoring System. Canada Centre for Remote Sensing (CCRS), U.S. Geological Survey (USGS), Comisión Nacional para el Conocimiento y Uso de la Biodiversidad (CONABIO), Comisión Nacional Forestal (CONAFOR), Instituto Nacional de Estadística y Geografía (INEGI). Ed. 4.0, Raster digital data [30-m]. Available at https://www.cec.org/north-american-environmental-atlas/land-cover-30m-2015-landsat-and-rapideye/",
+ "converted": "2026-12-25T15:00:47Z",
+ "overview": {
+  "name": "overview.tif",
+  "size": 58207588,
+  "sha256": "935a6fcf322db75906d96ec359ef1684f6f213c3674d7ff025956c176f982658",
+  "md5": "2ed26903b695e13841aeff54b9f3b695",
+  "shape": [
+   28370,
+   25123
+  ],
+  "transform": [
+   611.49622628141,
+   0.0,
+   -20928458.34448126,
+   0.0,
+   -611.49622628141,
+   18807789.43173733
+  ],
+  "zoom": 8
+ },
+ "footprint": [
+  -180.0,
+  14.5251,
+  -52.608,
+  83.1407
+ ],
+ "west_unclamped": -187.5696
+}
