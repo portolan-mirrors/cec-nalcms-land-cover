@@ -18,8 +18,11 @@ inherited from what a bucket listing can tell you:
 - A listing carries no Content-Type, so a file whose bytes are unchanged but
   whose content-type mapping changed is skipped. Run ``--force`` after editing
   CONTENT_TYPES.
-- Multipart-uploaded objects have a compound ETag that is not an MD5. Those are
-  compared on size alone.
+- Multipart-uploaded objects have a compound ETag: the MD5 of the parts'
+  MD5s, then the part count. It is recomputed locally at this script's part
+  size (PART_SIZE), so a rebuilt COG of the same size still uploads. An
+  object uploaded with another part size compares as changed and uploads
+  again, which is safe.
 - ``--force`` uploads every file whatever the listing says. It still lists the
   bucket when a declared file is missing locally, to check that it is there.
 
@@ -73,6 +76,13 @@ CONTENT_TYPES = {
     ".laz": "application/vnd.laszip",
     ".xml": "application/xml",
     ".yaml": "application/yaml",
+    # The CEC's documents. The metadata pages are UTF-16 with a byte-order
+    # mark, which browsers read, so no charset is declared.
+    ".html": "text/html",
+    ".pdf": "application/pdf",
+    ".doc": "application/msword",
+    ".qlr": "application/xml",
+    ".lyrx": "application/json",
 }
 DEFAULT_TYPE = "application/octet-stream"
 
@@ -192,10 +202,24 @@ def md5(path: Path) -> str:
     return digest.hexdigest()
 
 
-def is_unchanged(upload: Upload, index: dict[str, tuple[int, str]]) -> bool:
+PART_SIZE = 64 * 1024 * 1024
+
+
+def multipart_etag(path: Path, part_size: int = PART_SIZE) -> str:
+    """The ETag S3 gives a multipart upload of the file at this part size."""
+    parts = []
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(part_size), b""):
+            parts.append(hashlib.md5(chunk).digest())  # noqa: S324 - S3 ETag
+    return f"{hashlib.md5(b''.join(parts)).hexdigest()}-{len(parts)}"  # noqa: S324
+
+
+def is_unchanged(upload: Upload, index: dict[str, tuple[int, str]],
+                 part_size: int = PART_SIZE) -> bool:
     """True when the object already matches the local bytes.
 
-    A compound (multipart) ETag is not an MD5, so those compare on size alone.
+    A compound (multipart) ETag is compared with the one the local file
+    would get at PART_SIZE, so equal sizes with different bytes upload.
     """
     entry = index.get(upload.key)
     if entry is None:
@@ -205,7 +229,7 @@ def is_unchanged(upload: Upload, index: dict[str, tuple[int, str]]) -> bool:
         return False
     etag = etag.strip('"')
     if "-" in etag:
-        return True
+        return etag == multipart_etag(upload.local, part_size)
     return etag == md5(upload.local)
 
 
@@ -273,8 +297,8 @@ def transfer_config():
         from boto3.s3.transfer import TransferConfig
     except ImportError:
         return None
-    return TransferConfig(multipart_threshold=64 * 1024 * 1024,
-                          multipart_chunksize=64 * 1024 * 1024,
+    return TransferConfig(multipart_threshold=PART_SIZE,
+                          multipart_chunksize=PART_SIZE,
                           max_concurrency=4, use_threads=True)
 
 

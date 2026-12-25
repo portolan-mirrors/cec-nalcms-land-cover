@@ -28,6 +28,7 @@ from publish import (  # noqa: E402
     collect_uploads,
     content_type_for,
     is_unchanged,
+    multipart_etag,
     split_s3_uri,
     unedited_sentinels,
     upload_all,
@@ -127,6 +128,14 @@ check(
 check(content_type_for(Path("a/x.unknown")) == "application/octet-stream",
       "unknown suffix falls back")
 
+# Every CEC document is served with the type its STAC asset declares.
+from build_catalog import DOCS  # noqa: E402
+
+for match, key, mtype, _, _ in DOCS:
+    name = f"x{match}" if "." in match else f"{match}.txt"
+    served = content_type_for(Path("c/i/metadata") / name).split(";")[0]
+    check(served == mtype, f"{key} is served as {served}, declared {mtype}")
+
 # --- change detection --------------------------------------------------
 with tempfile.TemporaryDirectory() as tmp:
     local = write(Path(tmp) / "f.json", "hello")
@@ -139,7 +148,15 @@ with tempfile.TemporaryDirectory() as tmp:
     check(not is_unchanged(upload, {"other": (5, digest)}), "key mismatch")
     check(not is_unchanged(upload, {"k": (5, "0" * 32)}), "etag differs")
     check(not is_unchanged(upload, {"k": (9, digest)}), "size differs")
-    check(is_unchanged(upload, {"k": (5, "abc-2")}), "multipart: size only")
+    check(not is_unchanged(upload, {"k": (5, "abc-2")}), "multipart: a foreign compound etag")
+    part = multipart_etag(upload.local, 2)
+    check(part.endswith("-3"), "multipart: three parts of 2 bytes for 5 bytes")
+    check(is_unchanged(upload, {"k": (5, part)}, part_size=2), "multipart: the same parts")
+    other = upload.local.with_name("other.bin")
+    other.write_bytes(bytes(reversed(upload.local.read_bytes())))
+    check(multipart_etag(other, 2) != part
+          and not is_unchanged(upload, {"k": (5, multipart_etag(other, 2))}, part_size=2),
+          "multipart: equal size, different bytes is changed")
 
 # --- the sentinel guard ------------------------------------------------
 check(

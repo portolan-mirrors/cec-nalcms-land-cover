@@ -101,10 +101,10 @@ documents).
 ignores them), so they upload with the metadata. Uploads go in four phases,
 each only after the one before succeeded: data; item JSON and the other leaf
 documents; the indexes (`items.parquet`, the collection JSON); the root
-catalog. Change detection compares sizes and MD5s with the bucket listing,
-except for files of 64 MB or more, which upload in parts and are compared by
-size only: after rebuilding a COG to the same size, publish with `--force`.
-Nothing is ever deleted.
+catalog. Change detection compares sizes and ETags with the bucket listing. Files of
+64 MB or more upload in 64 MB parts, and their compound ETag is recomputed
+locally at that part size, so a rebuilt COG uploads even when its size is
+unchanged. Nothing is ever deleted.
 
 From the VM, through the data.source.coop gateway with the
 `source-coop-proxy` AWS profile (`credential_process = source-coop creds`).

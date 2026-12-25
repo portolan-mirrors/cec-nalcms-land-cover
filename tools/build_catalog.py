@@ -458,8 +458,13 @@ def colour_note(eds: list[Edition]) -> str:
                      "own" if len(missing) == 1 else
                      f"The {', '.join(map(str, missing))} GeoTIFFs have no colour table of their "
                      "own")
+    legends = {e.year: {str(c["value"]): c["rgb"] for c in e.classes} for e in eds}
     for y, d in changed.items():
-        parts.append(f"the {y} GeoTIFF's colour table differs from the legend by one level in "
+        legend = legends[y]
+        gap = max(abs(int(rgb[i:i + 2], 16) - int(legend[v][i:i + 2], 16))
+                  for v, rgb in d.items() for i in (0, 2, 4))
+        levels = "one level" if gap == 1 else f"up to {gap} levels"
+        parts.append(f"the {y} GeoTIFF's colour table differs from the legend by {levels} in "
                      f"{len(d)} classes")
     if not parts:
         return ("Every edition's GeoTIFF carries the same colours in its own colour table.")
@@ -900,8 +905,8 @@ def root_readme(colls: dict[int, list[Edition]]) -> str:
         "",
         nav_line("catalog.json"),
         "",
-        "NALCMS is the only land cover map with one legend for all of Canada, the United States "
-        "and Mexico. The national mapping agencies (Canada's CCRS, the USGS, and Mexico's "
+        "NALCMS is a land cover map of Canada, the United States and Mexico made jointly by the "
+        "three countries in one shared 19-class legend. The national mapping agencies (Canada's CCRS, the USGS, and Mexico's "
         "CONABIO, CONAFOR and INEGI) each map their country, and the Commission for "
         f"Environmental Cooperation (CEC) merges the maps and publishes them in its [North "
         f"American Environmental Atlas]({ATLAS}). The CEC offers each edition as a zip. This "
