@@ -796,8 +796,10 @@ YEAR_NOTES = {
                        "and 2016; the United States used mainly 2016 imagery with some scenes "
                        "from 2015 and 2017; and Mexico used all available RapidEye imagery "
                        "collected between January and December 2015.\"",
-    "nalcms-2020-30m": "2020 (version 2): \"Unlike version 1, where the conterminous United "
-                       "States represented 2019 conditions, this version corresponds to 2021.\"",
+    "nalcms-2020-30m": "2020 (version 2): \"This 30-meter dataset reflects land cover "
+                       "information for 2020 from Mexico and Canada, and 2021 over the "
+                       "conterminous United States and Alaska.\" Version 1 had 2019 for the "
+                       "conterminous United States.",
     "nalcms-2005-250m": "The 2005 250 m map uses 2005 MODIS imagery.",
     "nalcms-2010-250m": "2010 250 m: \"The 2010 data show a change in classification for "
                         "approximately 1 percent of the land surface\" (relative to 2005).",
@@ -819,6 +821,12 @@ def web_pixel_text(e: Edition) -> str:
     equal = math.degrees(math.acos(e.res / size))
     return (f"{at_south:.0f} m on the ground at the map's southern edge, {e.res} m at "
             f"{equal:.0f} N and finer to the north")
+
+
+def size_range(eds: list[Edition]) -> str:
+    sizes = sorted(e.state["cog"]["size"] / 1e9 for e in eds)
+    lo, hi = f"{sizes[0]:.2f}", f"{sizes[-1]:.2f}"
+    return f"{lo} GB" if lo == hi else f"{lo} to {hi} GB"
 
 
 def pixels_text(e: Edition) -> str:
@@ -862,8 +870,7 @@ def collection_agents(res: int, eds: list[Edition]) -> str:
         "edition.",
         "- The `overview` and `web` assets are for maps (Web Mercator, resampled). Count pixels "
         "only in `data`.",
-        f"- A {res} m edition is {pixels_text(eds[-1])} pixels and "
-        f"{eds[-1].state['cog']['size'] / 1e9:.2f} GB: "
+        f"- A {res} m edition is {pixels_text(eds[-1])} pixels and {size_range(eds)}: "
         + ("window to your area. The internal overviews are mode-resampled class codes, so a "
            "decimated read (`out_shape=`) keeps codes valid." if res == 30 else
            "reading it whole is fine."),

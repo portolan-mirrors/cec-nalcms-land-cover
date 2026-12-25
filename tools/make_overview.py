@@ -8,9 +8,10 @@ at the equator, 390 m at 50 N), coloured with the CEC's legend, alpha 0 for
 the background. Its pixels are colours, not class codes.
 
 ``web.tif`` (``--web``, the newest edition of each resolution) is the class
-grid at a Web Mercator zoom finer than the edition's pixels over all of North
-America: zoom 12 for 30 m (about 38 m at the equator, 36 m at 14 N, 24 m at
-50 N), zoom 10 for 250 m (153 m at the equator). One uint8 band of CEC class
+grid in Web Mercator: zoom 10 for 250 m (153 m at the equator, so finer than
+250 m everywhere), zoom 12 for 30 m (38 m at the equator; on the ground 37 m
+at the map's southern edge near 14.5 N, 30 m at 38 N, 25 m at 50 N, finer
+to the north). Zoom 13 would be finer everywhere but four times the size. One uint8 band of CEC class
 codes with the CEC's colour table, nodata 0, internal overviews, empty blocks
 left sparse. It lets a MapLibre style reach full resolution, which the native
 Lambert grid cannot do in a browser map.

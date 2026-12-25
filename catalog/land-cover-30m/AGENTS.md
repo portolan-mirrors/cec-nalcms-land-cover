@@ -19,7 +19,7 @@ The hrefs are absolute HTTPS URLs on data.source.coop, which serves byte ranges 
 - Values are uint8 class codes 1-19; 0 is outside the map and is nodata. The code list is `item_assets.data.classification:classes` in collection.json.
 - Every edition shares one grid, so the same window reads the same pixels in each edition.
 - The `overview` and `web` assets are for maps (Web Mercator, resampled). Count pixels only in `data`.
-- A 30 m edition is 66.0 billion pixels and 3.85 GB: window to your area. The internal overviews are mode-resampled class codes, so a decimated read (`out_shape=`) keeps codes valid.
+- A 30 m edition is 66.0 billion pixels and 3.69 to 3.85 GB: window to your area. The internal overviews are mode-resampled class codes, so a decimated read (`out_shape=`) keeps codes valid.
 
 ## Recipe: urban land in a window, every edition
 
